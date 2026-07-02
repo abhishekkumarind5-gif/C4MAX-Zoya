@@ -1,0 +1,6 @@
+{
+  "name": "Zoya",
+  "description": "Real-time background voice assistant named Zoya with a sassy flirty personality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
