@@ -56,20 +56,13 @@ class ZoyaBackgroundService : Service(), WakeWordListener, LiveSessionCallback {
         createNotificationChannel()
         initAudioPlayback()
         
-        // Use attribution context on Android 11+ (API 30+) to audit private data access cleanly and eliminate AppOps warnings
-        val attributionContext = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            createAttributionContext("zoya_voice_service")
-        } else {
-            this
-        }
-
         // Start wake word detector to listen in background
-        wakeWordDetector = WakeWordDetector(attributionContext, this)
+        wakeWordDetector = WakeWordDetector(this, this)
         wakeWordDetector?.startListening()
 
         // Get API Key from BuildConfig
         val apiKey = BuildConfig.GEMINI_API_KEY
-        liveSessionManager = LiveSessionManager(attributionContext, apiKey, this)
+        liveSessionManager = LiveSessionManager(this, apiKey, this)
 
         // Pre-populate UI chat history from Supabase on start
         SupabaseManager.getInstance(this).getRecentMemories(15) { memories ->
